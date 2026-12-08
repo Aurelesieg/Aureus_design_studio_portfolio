@@ -8,6 +8,7 @@ type ButtonProps = {
   arrow?: boolean;
   className?: string;
   children: ReactNode;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
 };
 
 export function Button({
@@ -16,6 +17,7 @@ export function Button({
   arrow = false,
   className = "",
   children,
+  onClick,
 }: ButtonProps) {
   const baseClassName = "inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-medium transition-colors";
   const variantClassName = variant === "primary"
@@ -34,8 +36,8 @@ export function Button({
   );
 
   if (href) {
-    return <Link href={href} className={combinedClassName}>{content}</Link>;
+    return <Link href={href} className={combinedClassName} onClick={onClick}>{content}</Link>;
   }
 
-  return <button type="button" className={combinedClassName}>{content}</button>;
+  return <button type="button" className={combinedClassName} onClick={onClick}>{content}</button>;
 }
