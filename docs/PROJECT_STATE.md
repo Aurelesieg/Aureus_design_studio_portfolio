@@ -18,6 +18,12 @@
 - Header desktop et menu mobile plein écran avec verrouillage du scroll.
 - Hero centré, boutons d’action, pastilles de navigation et ancres des sections futures.
 
+## Étape 3b
+
+- Sections statiques « At a glance », « Work » et « Services » alimentées par `content/starting.json` et typées dans `lib/content.ts`.
+- Emplacements d’images neutres, cartes de chiffres, navigation des services et maquette de palette intégrés.
+- Ancres `#work` et `#services` actives ; `#why-us` reste un emplacement pour l’étape 3c.
+
 ## Décisions
 
 - Stack : Next.js App Router, TypeScript, Tailwind CSS, avec Supabase prévu pour une étape ultérieure.
@@ -28,4 +34,6 @@
 
 ## [À COMPLÉTER]
 
-- Numéro WhatsApp.
+- Type de prestation des trois projets vitrine.
+- Prix des services, si ces informations sont communiquées ultérieurement.
+- Numéro WhatsApp (toujours à fournir).

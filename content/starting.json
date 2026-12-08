@@ -26,5 +26,92 @@
       { "icon": "diamond", "label": "Why us", "href": "#why-us" },
       { "icon": "mail", "label": "Contact", "href": "#contact" }
     ]
+  },
+  "stats": {
+    "eyebrow": "AT A GLANCE",
+    "title": "Clarity in every detail.",
+    "subtitle": "A focused design practice built around thoughtful strategy and lasting systems.",
+    "cards": [
+      {
+        "value": "2011",
+        "label": "A considered practice",
+        "description": "Independent design work shaped by more than a decade of curiosity and craft.",
+        "bar": { "segments": 12, "filled": 12 }
+      },
+      {
+        "value": "03",
+        "label": "Connected disciplines",
+        "description": "Strategy, identity, and digital design working together as one system.",
+        "bar": { "segments": 12, "filled": 9 },
+        "rows": [
+          { "name": "Strategy", "value": "01" },
+          { "name": "Identity", "value": "02" },
+          { "name": "Digital", "value": "03" }
+        ]
+      },
+      {
+        "value": "1:1",
+        "label": "Direct collaboration",
+        "description": "A close partnership from the first conversation through final delivery.",
+        "bar": { "segments": 12, "filled": 10 }
+      }
+    ]
+  },
+  "work": {
+    "eyebrow": "SELECTED WORK",
+    "title": "Built with intention.",
+    "subtitle": "A selection of identity and digital projects. More case studies are on the way.",
+    "items": [
+      { "client": "Selected project 01", "type": "", "slug": "selected-project-01" },
+      { "client": "Selected project 02", "type": "", "slug": "selected-project-02" },
+      { "client": "Selected project 03", "type": "", "slug": "selected-project-03" }
+    ],
+    "allButton": { "label": "All case studies", "href": "#work" }
+  },
+  "services": {
+    "eyebrow": "SERVICES",
+    "title": "A clear path from idea to identity.",
+    "subtitle": "Thoughtful services for brands ready to move forward.",
+    "tabs": [
+      {
+        "id": "identity",
+        "label": "Identity",
+        "lines": [
+          { "name": "Brand identity", "price": "On request" },
+          { "name": "Visual direction", "price": "On request" },
+          { "name": "Brand guidelines", "price": "On request" }
+        ]
+      },
+      {
+        "id": "strategy",
+        "label": "Strategy",
+        "lines": [
+          { "name": "Brand strategy", "price": "On request" },
+          { "name": "Positioning", "price": "On request" },
+          { "name": "Naming", "price": "On request" }
+        ]
+      },
+      {
+        "id": "digital",
+        "label": "Digital",
+        "lines": [
+          { "name": "Website design", "price": "On request" },
+          { "name": "Digital systems", "price": "On request" },
+          { "name": "Art direction", "price": "On request" }
+        ]
+      }
+    ],
+    "phone": {
+      "eyebrow": "IDENTITY · PROPOSAL",
+      "title": "Built on structure.",
+      "swatches": [
+        { "name": "Mountain Meadow", "role": "primary", "token": "accent" },
+        { "name": "Dark Green", "role": "base", "token": "bg" },
+        { "name": "Anti-Flash White", "role": "text", "token": "text" },
+        { "name": "Bangladesh Green", "role": "secondary", "token": "accent-secondary" }
+      ],
+      "type": "TYPE · FRAUNCES / GEIST"
+    },
+    "cta": { "label": "Start a project", "href": "#contact" }
   }
 }
