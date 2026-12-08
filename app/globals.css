@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #032221;
+  --color-bg-card: color-mix(in srgb, #032221 85%, #03624C);
+  --color-bg-card-hover: color-mix(in srgb, #032221 75%, #03624C);
+  --color-accent: #2CC295;
+  --color-accent-secondary: #03624C;
+  --color-text: #F1F7F6;
+  --color-text-muted: color-mix(in srgb, #F1F7F6 70%, transparent);
+  --color-accent-text: #032221;
+  --font-geist: Arial, Helvetica, sans-serif;
+  --font-fraunces: Georgia, serif;
+  --font-geist-mono: monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.bg-primary {
+  background-color: var(--color-bg);
+}
+
+.bg-card {
+  background-color: var(--color-bg-card);
+}
+
+.bg-card:hover {
+  background-color: var(--color-bg-card-hover);
+}
+
+.text-primary {
+  color: var(--color-text);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.accent {
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.accent-text {
+  color: var(--color-accent);
+}
+
+.font-geist {
+  font-family: var(--font-geist);
+}
+
+.font-fraunces {
+  font-family: var(--font-fraunces);
+}
+
+.font-geist-mono {
+  font-family: var(--font-geist-mono);
+}
+
+.styleguide-swatch {
+  min-height: 7rem;
+  border: 1px solid var(--color-text-muted);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
