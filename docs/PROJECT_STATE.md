@@ -23,6 +23,7 @@
 - Sections statiques « At a glance », « Work » et « Services » alimentées par `content/starting.json` et typées dans `lib/content.ts`.
 - Emplacements d’images neutres, cartes de chiffres, navigation des services et maquette de palette intégrés.
 - Ancres `#work` et `#services` actives ; `#why-us` reste un emplacement pour l’étape 3c.
+- Correctif 3b : espacement sections + maquette téléphone.
 
 ## Décisions
 

@@ -1,7 +1,6 @@
 import type { HeroContent } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import type { IconName } from "@/components/ui/icons";
-import { Icon } from "@/components/ui/icons";
 import { Chip } from "@/components/ui/chip";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Heading } from "@/components/ui/heading";
@@ -20,7 +19,7 @@ type HeroProps = {
 
 export function Hero({ content }: HeroProps) {
   return (
-    <section id="top" className="px-5 pb-24 pt-32 text-center">
+    <section id="top" className="px-5 pb-16 pt-32 text-center">
       <div className="mx-auto max-w-[1200px]">
         <Eyebrow className="justify-center">{content.eyebrow}</Eyebrow>
         <Heading level={1} text={content.title} className="mx-auto mt-5 max-w-4xl text-5xl sm:text-6xl md:text-7xl" />

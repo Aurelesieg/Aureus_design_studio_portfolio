@@ -15,9 +15,8 @@ export default function Home() {
       <StatsSection content={content.stats} />
       <WorkSection content={content.work} />
       <ServicesSection content={content.services} />
-      {/* placeholder — étape 3c */}
-      <section id="why-us" className="min-h-24" />
-      <section id="contact" className="min-h-24" />
+      <div id="why-us" />
+      <div id="contact" />
     </main>
   );
 }

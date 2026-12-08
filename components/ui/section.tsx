@@ -13,7 +13,7 @@ type SectionProps = {
 
 export function Section({ id, eyebrow, title, subtitle, children, className = "" }: SectionProps) {
   return (
-    <section id={id} className={`py-24 md:py-32 ${className}`.trim()}>
+    <section id={id} className={`py-16 md:py-24 ${className}`.trim()}>
       <div className="mx-auto max-w-[1200px] px-5">
         {(eyebrow || title || subtitle) && (
           <header className="mb-12 text-center">
