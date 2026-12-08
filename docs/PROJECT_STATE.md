@@ -6,6 +6,12 @@
 - Objectif : créer le squelette Next.js, configurer Tailwind, définir les tokens visuels et vérifier le déploiement.
 - Statut : en cours
 
+## Étape 2
+
+- Design system livré : Button, Eyebrow, Heading, Card, Chip, Section et Icon.
+- Tokens Tailwind CSS v4 définis dans `app/globals.css` avec `@theme`.
+- Page `/styleguide` temporaire créée pour validation visuelle des composants.
+
 ## Décisions
 
 - Stack : Next.js App Router, TypeScript, Tailwind CSS, avec Supabase prévu pour une étape ultérieure.
