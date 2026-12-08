@@ -1,0 +1,30 @@
+{
+  "settings": {
+    "name": "Aurele Siegfried",
+    "studio": "Aureus Design Studio",
+    "logoLetter": "A",
+    "email": "bonjour@aurelesieg.com",
+    "whatsapp": "",
+    "location": "Abuja"
+  },
+  "nav": [
+    { "label": "Work", "href": "#work" },
+    { "label": "Services", "href": "#services" },
+    { "label": "Why us", "href": "#why-us" },
+    { "label": "Contact", "href": "#contact" }
+  ],
+  "hero": {
+    "eyebrow": "AURELE SIEGFRIED · SINCE 2011",
+    "title": "Brands built on *structure*. Design made to *last*.",
+    "subtitle": "Brand strategy, identity, and digital systems for structured SMEs across West Africa.",
+    "primary": { "label": "Start a project", "href": "#contact" },
+    "secondary": { "label": "View work", "href": "#work" },
+    "chips": [
+      { "icon": "dot", "label": "Studio", "href": "#" },
+      { "icon": "grid", "label": "Work", "href": "#work" },
+      { "icon": "sparkle", "label": "Services", "href": "#services" },
+      { "icon": "diamond", "label": "Why us", "href": "#why-us" },
+      { "icon": "mail", "label": "Contact", "href": "#contact" }
+    ]
+  }
+}

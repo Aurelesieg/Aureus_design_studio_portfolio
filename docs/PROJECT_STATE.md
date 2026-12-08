@@ -12,6 +12,12 @@
 - Tokens Tailwind CSS v4 définis dans `app/globals.css` avec `@theme`.
 - Page `/styleguide` temporaire créée pour validation visuelle des composants.
 
+## Étape 3a
+
+- Contenu initial externalisé dans `content/starting.json` et accessible via `getContent()` dans `lib/content.ts`.
+- Header desktop et menu mobile plein écran avec verrouillage du scroll.
+- Hero centré, boutons d’action, pastilles de navigation et ancres des sections futures.
+
 ## Décisions
 
 - Stack : Next.js App Router, TypeScript, Tailwind CSS, avec Supabase prévu pour une étape ultérieure.
@@ -22,4 +28,4 @@
 
 ## [À COMPLÉTER]
 
-- 
+- Numéro WhatsApp.
