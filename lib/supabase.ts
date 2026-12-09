@@ -1,4 +1,4 @@
-import { createBrowserClient as createSsrBrowserClient, createServerClient as createSsrServerClient } from "@supabase/ssr";
+import { createBrowserClient as createSsrBrowserClient, createServerClient as createSsrServerClient, type CookieOptions } from "@supabase/ssr";
 import type { NextRequest } from "next/server";
 
 function getSupabaseEnv() {
@@ -27,7 +27,7 @@ export function createServerClient(request?: NextRequest) {
       getAll() {
         return request?.cookies.getAll() ?? [];
       },
-      setAll(cookiesToSet) {
+      setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
         cookiesToSet.forEach(({ name, value }) => {
           request?.cookies.set(name, value);
         });
