@@ -1,5 +1,5 @@
 import { createBrowserClient as createSsrBrowserClient, createServerClient as createSsrServerClient, type CookieOptions } from "@supabase/ssr";
-import type { NextRequest } from "next/server";
+import { cookies } from "next/headers";
 
 function getSupabaseEnv() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -18,19 +18,23 @@ export function createBrowserClient() {
   return createSsrBrowserClient(url, anonKey);
 }
 
-/** Creates a server client with request cookies when a NextRequest is available. */
-export function createServerClient(request?: NextRequest) {
+/** Creates a server client with request cookies. */
+export function createServerClient() {
   const { url, anonKey } = getSupabaseEnv();
 
   return createSsrServerClient(url, anonKey, {
     cookies: {
-      getAll() {
-        return request?.cookies.getAll() ?? [];
+      async get(name: string) {
+        const cookieStore = await cookies();
+        return cookieStore.get(name)?.value;
       },
-      setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
-        cookiesToSet.forEach(({ name, value }) => {
-          request?.cookies.set(name, value);
-        });
+      async set(name: string, value: string, options: CookieOptions) {
+        const cookieStore = await cookies();
+        cookieStore.set({ name, value, ...options });
+      },
+      async remove(name: string, options: CookieOptions) {
+        const cookieStore = await cookies();
+        cookieStore.set({ name, value: "", ...options, maxAge: 0 });
       },
     },
   });
