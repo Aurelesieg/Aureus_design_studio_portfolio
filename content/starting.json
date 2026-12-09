@@ -113,5 +113,48 @@
       "type": "TYPE · FRAUNCES / GEIST"
     },
     "cta": { "label": "Start a project", "href": "#contact" }
+  },
+  "whyUs": {
+    "eyebrow": "WHY AUREUS",
+    "title": "Everything connected, under one roof.",
+    "subtitle": "One thoughtful partner to bring every part of your brand into focus.",
+    "cards": [
+      {
+        "type": "disciplines",
+        "label": "ALL UNDER ONE ROOF",
+        "chips": ["Identity", "Web", "Strategy", "Print", "Digital"],
+        "description": "A joined-up approach across strategy, design, and digital—built to make your brand work as one."
+      },
+      {
+        "type": "clients",
+        "label": "TRUSTED BY",
+        "clients": ["Vista Bank", "Oscar Motors", "SpartanBet", "BBDA", "Mémorial Thomas Sankara", "SOPAMIB", "Gallery Zaaka"]
+      }
+    ]
+  },
+  "howItWorks": {
+    "eyebrow": "HOW IT WORKS",
+    "title": "A clear process. A considered outcome.",
+    "subtitle": "From the first conversation to a system ready for the real world.",
+    "steps": [
+      {
+        "number": 1,
+        "title": "Discover",
+        "description": "We get to know your ambitions, audience, and the opportunity ahead.",
+        "image": ""
+      },
+      {
+        "number": 2,
+        "title": "Design",
+        "description": "We turn the strategy into a distinctive identity and connected design system.",
+        "image": ""
+      },
+      {
+        "number": 3,
+        "title": "Deliver",
+        "description": "You receive a practical set of assets and guidance to put your brand to work.",
+        "image": ""
+      }
+    ]
   }
 }

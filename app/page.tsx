@@ -4,6 +4,8 @@ import { Hero } from "@/components/site/hero";
 import { StatsSection } from "@/components/site/stats-section";
 import { WorkSection } from "@/components/site/work-section";
 import { ServicesSection } from "@/components/site/services-section";
+import { WhyUsSection } from "@/components/site/why-us-section";
+import { HowItWorksSection } from "@/components/site/how-it-works-section";
 
 export default function Home() {
   const content = getContent();
@@ -15,7 +17,8 @@ export default function Home() {
       <StatsSection content={content.stats} />
       <WorkSection content={content.work} />
       <ServicesSection content={content.services} />
-      <div id="why-us" />
+      <WhyUsSection content={content.whyUs} />
+      <HowItWorksSection content={content.howItWorks} />
       <div id="contact" />
     </main>
   );

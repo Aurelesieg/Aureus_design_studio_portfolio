@@ -108,6 +108,40 @@ export type ServicesContent = {
   cta: HeroLink;
 };
 
+export type WhyUsCard =
+  | {
+      type: "disciplines";
+      label: string;
+      chips: string[];
+      description: string;
+    }
+  | {
+      type: "clients";
+      label: string;
+      clients: string[];
+    };
+
+export type WhyUsContent = {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  cards: WhyUsCard[];
+};
+
+export type HowItWorksStep = {
+  number: number;
+  title: string;
+  description: string;
+  image: string;
+};
+
+export type HowItWorksContent = {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  steps: HowItWorksStep[];
+};
+
 export type StartingContent = {
   settings: Settings;
   nav: NavItem[];
@@ -115,6 +149,8 @@ export type StartingContent = {
   stats: StatsContent;
   work: WorkContent;
   services: ServicesContent;
+  whyUs: WhyUsContent;
+  howItWorks: HowItWorksContent;
 };
 
 const startingContent = startingJson as StartingContent;

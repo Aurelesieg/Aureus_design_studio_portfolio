@@ -22,8 +22,15 @@
 
 - Sections statiques « At a glance », « Work » et « Services » alimentées par `content/starting.json` et typées dans `lib/content.ts`.
 - Emplacements d’images neutres, cartes de chiffres, navigation des services et maquette de palette intégrés.
-- Ancres `#work` et `#services` actives ; `#why-us` reste un emplacement pour l’étape 3c.
+- Ancres `#work` et `#services` actives ; `#why-us` restait un emplacement pour l’étape 3c.
 - Correctif 3b : espacement sections + maquette téléphone.
+
+## Étape 3c — livrée
+
+- Sections statiques « Why us » (bento) et « How it works » (trois cartes) ajoutées, alimentées par `content/starting.json` et typées dans `lib/content.ts`.
+- Emplacements d’images neutres conservés pour les trois étapes du processus.
+- Ancres `#why-us` et `#contact` actives.
+- Reputation et Plans restent masqués : données manquantes.
 
 ## Décisions
 
