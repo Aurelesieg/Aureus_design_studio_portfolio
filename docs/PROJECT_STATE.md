@@ -59,6 +59,13 @@
 - Structure initiale de l’administration en français : navigation tactile, tableau de bord et cartes de sections à venir.
 - Client Supabase admin avec clé `service_role`, protégé côté serveur uniquement.
 
+## Étape 6b — livrée
+
+- Page `/admin/login` refondue en panneau glass sur fond sombre, avec contrôle d’affichage du mot de passe et demande de réinitialisation par e-mail.
+- Déconnexion réelle ajoutée via une route serveur `/api/auth/logout` et un bouton côté client.
+- Instructions durables pour Copilot ajoutées dans `.github/copilot-instructions.md`.
+- La page de réinitialisation et le SMTP Supabase restent à configurer.
+
 ## Décisions
 
 - Stack : Next.js App Router, TypeScript, Tailwind CSS, avec Supabase pour le contenu CMS.
@@ -73,3 +80,5 @@
 - Prix des services, si ces informations sont communiquées ultérieurement.
 - Numéro WhatsApp (toujours à fournir).
 - Liens sociaux à afficher dans le footer.
+- Page de réinitialisation du mot de passe Supabase.
+- Configuration SMTP Supabase.

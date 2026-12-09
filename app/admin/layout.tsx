@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { AdminNav } from "@/components/admin/admin-nav";
+import { LogoutButton } from "@/components/admin/logout-button";
 
 export default function AdminLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
@@ -10,11 +11,7 @@ export default function AdminLayout({ children }: Readonly<{ children: ReactNode
             <span className="flex size-10 items-center justify-center rounded-full bg-accent text-accent-text">A</span>
             <span>Aureus Admin</span>
           </a>
-          <form action="/api/auth/logout" method="post">
-            <button type="submit" className="min-h-12 rounded-full border border-border px-5 text-sm font-medium hover:bg-bg-card">
-              Déconnexion
-            </button>
-          </form>
+          <LogoutButton />
         </header>
         <div className="grid gap-8 pt-8 md:grid-cols-[220px_minmax(0,1fr)]">
           <AdminNav />

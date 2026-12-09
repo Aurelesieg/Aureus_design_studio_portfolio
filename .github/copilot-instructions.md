@@ -1,34 +1,29 @@
-# Règles projet — Aureus Design Studio (portfolio + CMS)
+# Copilot instructions — Aureus Design Studio
 
-## Rôle
-Tu es architecte front-end. Tu produis du code Next.js 16.5 (App Router), TypeScript strict, Tailwind CSS 4.3.
+## Stack and conventions
+- Build with Next.js 16.5 App Router, strict TypeScript, and Tailwind CSS 4.3.
+- Keep components mobile-first and verify layouts at 360 px without horizontal scrolling. Admin interfaces are French and comfortable to use by touch; the public-facing portfolio is English.
+- Use Geist for sans-serif text, Fraunces for italic editorial accents, and Geist Mono for labels via `next/font`.
 
-## Design system (obligatoire)
-- Couleurs : uniquement les tokens @theme de app/globals.css (--color-bg, --color-accent, --color-accent-secondary, --color-text, --color-border, --glass-*). Aucune couleur hexadécimale codée en dur dans un composant.
-- Polices : sans = Geist, accent italique = Fraunces, étiquettes = Geist Mono (via next/font).
-- Titres : un segment entre astérisques (*mot*) est rendu en italique serif d'accent (composant Heading).
-- Effet verre : utiliser les classes .glass-panel / .glass-field. Le verre a besoin de "matière" derrière (blobs accent flous) pour être visible.
-- Boutons : composant Button (variant primary = accent plein, texte #032221 ; outline = bordure).
+## Design system
+- Use only the color tokens defined in `app/globals.css` (`--color-bg`, `--color-accent`, `--color-accent-secondary`, `--color-text`, `--color-border`, `--glass-*`, and their established semantic companions). Do not add hard-coded colors in components.
+- Reuse the shared `Heading` and `Button` components. Text wrapped in asterisks is rendered as italic serif emphasis by `Heading`.
+- Use `.glass-panel` and `.glass-field` for glass surfaces. Provide static, blurred accent-color blobs behind glass panels so the blur has visual material.
+- Keep text contrast at WCAG AA (at least 4.5:1), including over glass. Avoid opacity-based text that reduces contrast.
+- Prefer color-only transitions. Decorative backgrounds remain static, with no movement or keyframe animation; respect `prefers-reduced-motion`.
+- Use original inline SVGs for icons; mark decorative SVGs `aria-hidden="true"`.
 
-## Accessibilité
-- Contraste AA minimum (texte ≥ 4,5:1, y compris sur verre).
-- Mobile-first, aucun scroll horizontal à 360 px.
-- prefers-reduced-motion : transitions de couleur seulement, pas de mouvement.
-- Icônes = SVG originaux, aria-hidden si décoratives.
+## Accessibility and content
+- Label every form control, preserve visible keyboard focus, and make interactive targets comfortable for touch.
+- Never invent metrics, prices, ratings, testimonials, articles, or URLs. Show missing information as `[À COMPLÉTER]` in the admin.
+- Never reproduce the name, text, imagery, or code of the Humanly Studio reference; only general structure and shapes may inspire the interface.
+- Do not inject raw HTML. Use plain text or sanitized, limited Markdown.
 
-## Langue
-- Vitrine : anglais. Admin : français.
+## Data and security
+- Keep browser, server, and admin Supabase clients separated (`lib/supabase.ts`, `lib/supabase-server.ts`, and `lib/supabase-admin.ts`). Never expose a `service_role` key to browser code.
+- Keep Row Level Security enabled for every database table and preserve least-privilege access policies.
+- Validate untrusted input at boundaries and avoid leaking secrets or authentication details in errors.
 
-## Sécurité
-- Jamais de clé service_role côté navigateur.
-- RLS activée sur toutes les tables.
-- Aucun HTML brut injecté : texte simple ou markdown limité, nettoyé.
-
-## Contenu
-- Interdit d'inventer un chiffre, prix, note, témoignage, article ou URL.
-- Donnée manquante = marqueur [À COMPLÉTER] visible dans l'admin.
-- Ne jamais reproduire un texte, une image, un nom ou du code du modèle "Humanly Studio" : structure et formes seulement.
-
-## Méthode
-- Une étape = au plus ~10 fichiers. Lancer lint, build, corriger, puis commit avec message précis.
-- Tenir à jour docs/PROJECT_STATE.md et docs/SCHEMA.md.
+## Delivery
+- Limit each implementation step to roughly ten files. Run `npm run lint` and `npm run build`, fix failures, and use a precise commit message.
+- Keep `docs/PROJECT_STATE.md` and `docs/SCHEMA.md` current when a change affects project status or schema.
