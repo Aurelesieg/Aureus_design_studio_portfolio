@@ -1,4 +1,6 @@
+import { revalidateTag, unstable_cache } from "next/cache";
 import startingJson from "@/content/starting.json";
+import { createServerClient } from "@/lib/supabase";
 
 export type Settings = {
   name: string;
@@ -58,7 +60,6 @@ export type WhyUsCard =
 export type WhyUsContent = { eyebrow: string; title: string; subtitle: string; cards: WhyUsCard[] };
 export type HowItWorksStep = { number: number; title: string; description: string; image: string };
 export type HowItWorksContent = { eyebrow: string; title: string; subtitle: string; steps: HowItWorksStep[] };
-
 export type SideBySide = {
   eyebrow: string;
   title: string;
@@ -101,16 +102,67 @@ export type StartingContent = {
 };
 
 const startingContent = startingJson as unknown as StartingContent;
+const CONTENT_TAG = "site-content";
 
-export function getContent(): StartingContent {
+async function readPublishedContent(): Promise<StartingContent> {
+  const fallback = normalizeContent(startingContent);
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  // Local builds and preview environments without Supabase remain usable.
+  if (!supabaseUrl || !supabaseAnonKey) return fallback;
+
+  try {
+    const supabase = await createServerClient();
+    const [{ data: settingsRow, error: settingsError }, { data: sectionRows, error: sectionsError }] =
+      await Promise.all([
+        supabase.from("site_settings").select("value").eq("key", "settings").maybeSingle(),
+        supabase.from("sections").select("section_key, content").eq("is_published", true),
+      ]);
+
+    if (settingsError) throw settingsError;
+    if (sectionsError) throw sectionsError;
+    if (!settingsRow && (!sectionRows || sectionRows.length === 0)) return fallback;
+
+    const sections = Object.fromEntries(
+      (sectionRows ?? []).map(({ section_key, content }) => [section_key, content]),
+    ) as Partial<StartingContent>;
+
+    return normalizeContent({
+      ...fallback,
+      ...sections,
+      settings: (settingsRow?.value as Settings | undefined) ?? fallback.settings,
+    });
+  } catch (error) {
+    console.error("Unable to load site content from Supabase; using starting.json.", error);
+    return fallback;
+  }
+}
+
+const getCachedContent = unstable_cache(readPublishedContent, ["site-content"], {
+  revalidate: 3600,
+  tags: [CONTENT_TAG],
+});
+
+/** Reads published CMS content and falls back to the bundled starting content. */
+export async function getContent(): Promise<StartingContent> {
+  return getCachedContent();
+}
+
+/** Call from an authenticated Server Action/API route after a CMS content update. */
+export function revalidateContent(): void {
+  revalidateTag(CONTENT_TAG, "max");
+}
+
+function normalizeContent(content: StartingContent): StartingContent {
   return {
-    ...startingContent,
-    journal: startingContent.journal ?? {
+    ...content,
+    journal: content.journal ?? {
       eyebrow: "JOURNAL",
       title: "Notes on *design* and *strategy*.",
       subtitle: "Field notes from inside the studio — no listicles, no SEO bait.",
       posts: [],
     },
-    contact: { ...startingContent.contact, image: startingContent.contact.image ?? "" },
+    contact: { ...content.contact, image: content.contact.image ?? "" },
   };
 }

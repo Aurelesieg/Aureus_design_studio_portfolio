@@ -12,8 +12,8 @@ import { JournalSection } from "@/components/site/journal-section";
 import { ContactSection } from "@/components/site/contact-section";
 import { Footer } from "@/components/site/footer";
 
-export default function Home() {
-  const content = getContent();
+export default async function Home() {
+  const content = await getContent();
 
   return (
     <main id="top" className="min-h-screen overflow-x-hidden bg-bg text-text">

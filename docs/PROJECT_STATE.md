@@ -39,9 +39,18 @@
 - Section Contact mise à jour avec une photo à gauche et le formulaire à droite (formulaire sans envoi).
 - Le backend du formulaire de contact est prévu à l’étape 11.
 
+## Étape 4 — livrée
+
+- Migration initiale Supabase créée avec les 11 tables, RLS sur chaque table, politiques de lecture publique pour le contenu publié et gestion des lignes par leur propriétaire.
+- Bucket Storage `media` public créé avec lecture publique des fichiers et opérations réservées au propriétaire authentifié.
+- Contenu de départ (settings, navigation, hero, stats, work, services, whyUs, howItWorks, sideBySide, FAQ, contact, footer) inséré dans la migration ; le journal est initialisé sans articles.
+- Clients Supabase navigateur/serveur ajoutés avec la clé anon uniquement ; aucun secret `service_role` n’est utilisé.
+- Lecture CMS mise en cache avec revalidation par tag et repli sur `content/starting.json` lorsque Supabase est indisponible ou vide.
+- Variables d’environnement Vercel ajoutées et migration SQL exécutée (à confirmer par déploiement/contrôle de l’environnement cible).
+
 ## Décisions
 
-- Stack : Next.js App Router, TypeScript, Tailwind CSS, avec Supabase prévu pour une étape ultérieure.
+- Stack : Next.js App Router, TypeScript, Tailwind CSS, avec Supabase pour le contenu CMS.
 - Versions : Next.js 16.5.x, React 19.x, Tailwind CSS 4.3.x, TypeScript 5.x, Zod 3.23.x.
 - Palette : fond `#032221`, cartes basées sur `#032221` et `#03624C`, accent `#2CC295`, texte `#F1F7F6`.
 - Polices : Geist, Fraunces et Geist Mono.
