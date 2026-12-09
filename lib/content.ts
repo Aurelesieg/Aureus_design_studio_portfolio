@@ -71,7 +71,9 @@ export type ContactField =
   | { name: string; label: string; type: "text" | "email" }
   | { name: string; label: string; type: "select"; options: string[] }
   | { name: string; label: string; type: "textarea" };
-export type ContactContent = { eyebrow: string; title: string; fields: ContactField[]; button: string; note: string };
+export type ContactContent = { eyebrow: string; title: string; image: string; fields: ContactField[]; button: string; note: string };
+export type JournalPost = { image: string; meta: string; title: string; excerpt: string };
+export type JournalContent = { eyebrow: string; title: string; subtitle: string; posts: JournalPost[] };
 export type FooterLink = { label: string; href: string };
 export type FooterColumn = { title: string; links: FooterLink[] };
 export type FooterSocial = { label: string; href: string };
@@ -93,12 +95,22 @@ export type StartingContent = {
   howItWorks: HowItWorksContent;
   sideBySide: SideBySide;
   faq: FAQContent;
+  journal: JournalContent;
   contact: ContactContent;
   footer: FooterContent;
 };
 
-const startingContent = startingJson as StartingContent;
+const startingContent = startingJson as unknown as StartingContent;
 
 export function getContent(): StartingContent {
-  return startingContent;
+  return {
+    ...startingContent,
+    journal: startingContent.journal ?? {
+      eyebrow: "JOURNAL",
+      title: "Notes on *design* and *strategy*.",
+      subtitle: "Field notes from inside the studio — no listicles, no SEO bait.",
+      posts: [],
+    },
+    contact: { ...startingContent.contact, image: startingContent.contact.image ?? "" },
+  };
 }
