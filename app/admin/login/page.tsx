@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { createBrowserClient } from "@/lib/supabase";
+import { getSupabaseBrowserClient } from "@/lib/supabase";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -16,7 +16,7 @@ export default function AdminLoginPage() {
     setErrorMessage("");
     setIsSubmitting(true);
 
-    const supabase = createBrowserClient();
+    const supabase = getSupabaseBrowserClient();
     const { error } = await supabase.auth.signInWithPassword({ email, password });
 
     setIsSubmitting(false);

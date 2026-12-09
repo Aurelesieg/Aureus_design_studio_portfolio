@@ -1,6 +1,6 @@
 import { revalidateTag, unstable_cache } from "next/cache";
 import startingJson from "@/content/starting.json";
-import { createServerClient } from "@/lib/supabase";
+import { getSupabaseServerClient } from "@/lib/supabase-server";
 
 export type Settings = {
   name: string;
@@ -115,7 +115,7 @@ async function readPublishedContent(): Promise<StartingContent> {
   if (!supabaseUrl || !supabaseAnonKey) return fallback;
 
   try {
-    const supabase = createServerClient();
+    const supabase = await getSupabaseServerClient();
     const [{ data: sectionData, error: sectionsError }, { data: settingsData, error: settingsError }] =
       await Promise.all([
         supabase.from("sections").select("key, content").eq("visible", true).order("order_index"),
