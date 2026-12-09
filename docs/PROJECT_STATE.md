@@ -52,6 +52,13 @@
 - Les composants de page reçoivent maintenant leur contenu en props.
 - Variables d’environnement Vercel ajoutées et migration SQL exécutée ; déploiement à vérifier dans Vercel.
 
+## Étape 6 — livrée
+
+- Authentification Supabase par email et mot de passe, avec formulaire de connexion en français.
+- Middleware de protection des routes `/admin`, limité à l’adresse configurée dans `ADMIN_EMAIL`.
+- Structure initiale de l’administration en français : navigation tactile, tableau de bord et cartes de sections à venir.
+- Client Supabase admin avec clé `service_role`, protégé côté serveur uniquement.
+
 ## Décisions
 
 - Stack : Next.js App Router, TypeScript, Tailwind CSS, avec Supabase pour le contenu CMS.
