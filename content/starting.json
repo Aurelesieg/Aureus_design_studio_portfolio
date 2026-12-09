@@ -32,29 +32,9 @@
     "title": "Clarity in every detail.",
     "subtitle": "A focused design practice built around thoughtful strategy and lasting systems.",
     "cards": [
-      {
-        "value": "2011",
-        "label": "A considered practice",
-        "description": "Independent design work shaped by more than a decade of curiosity and craft.",
-        "bar": { "segments": 12, "filled": 12 }
-      },
-      {
-        "value": "03",
-        "label": "Connected disciplines",
-        "description": "Strategy, identity, and digital design working together as one system.",
-        "bar": { "segments": 12, "filled": 9 },
-        "rows": [
-          { "name": "Strategy", "value": "01" },
-          { "name": "Identity", "value": "02" },
-          { "name": "Digital", "value": "03" }
-        ]
-      },
-      {
-        "value": "1:1",
-        "label": "Direct collaboration",
-        "description": "A close partnership from the first conversation through final delivery.",
-        "bar": { "segments": 12, "filled": 10 }
-      }
+      { "value": "2011", "label": "A considered practice", "description": "Independent design work shaped by more than a decade of curiosity and craft.", "bar": { "segments": 12, "filled": 12 } },
+      { "value": "03", "label": "Connected disciplines", "description": "Strategy, identity, and digital design working together as one system.", "bar": { "segments": 12, "filled": 9 }, "rows": [{ "name": "Strategy", "value": "01" }, { "name": "Identity", "value": "02" }, { "name": "Digital", "value": "03" }] },
+      { "value": "1:1", "label": "Direct collaboration", "description": "A close partnership from the first conversation through final delivery.", "bar": { "segments": 12, "filled": 10 } }
     ]
   },
   "work": {
@@ -73,45 +53,11 @@
     "title": "A clear path from idea to identity.",
     "subtitle": "Thoughtful services for brands ready to move forward.",
     "tabs": [
-      {
-        "id": "identity",
-        "label": "Identity",
-        "lines": [
-          { "name": "Brand identity", "price": "On request" },
-          { "name": "Visual direction", "price": "On request" },
-          { "name": "Brand guidelines", "price": "On request" }
-        ]
-      },
-      {
-        "id": "strategy",
-        "label": "Strategy",
-        "lines": [
-          { "name": "Brand strategy", "price": "On request" },
-          { "name": "Positioning", "price": "On request" },
-          { "name": "Naming", "price": "On request" }
-        ]
-      },
-      {
-        "id": "digital",
-        "label": "Digital",
-        "lines": [
-          { "name": "Website design", "price": "On request" },
-          { "name": "Digital systems", "price": "On request" },
-          { "name": "Art direction", "price": "On request" }
-        ]
-      }
+      { "id": "identity", "label": "Identity", "lines": [{ "name": "Brand identity", "price": "On request" }, { "name": "Visual direction", "price": "On request" }, { "name": "Brand guidelines", "price": "On request" }] },
+      { "id": "strategy", "label": "Strategy", "lines": [{ "name": "Brand strategy", "price": "On request" }, { "name": "Positioning", "price": "On request" }, { "name": "Naming", "price": "On request" }] },
+      { "id": "digital", "label": "Digital", "lines": [{ "name": "Website design", "price": "On request" }, { "name": "Digital systems", "price": "On request" }, { "name": "Art direction", "price": "On request" }] }
     ],
-    "phone": {
-      "eyebrow": "IDENTITY · PROPOSAL",
-      "title": "Built on structure.",
-      "swatches": [
-        { "name": "Mountain Meadow", "role": "primary", "token": "accent" },
-        { "name": "Dark Green", "role": "base", "token": "bg" },
-        { "name": "Anti-Flash White", "role": "text", "token": "text" },
-        { "name": "Bangladesh Green", "role": "secondary", "token": "accent-secondary" }
-      ],
-      "type": "TYPE · FRAUNCES / GEIST"
-    },
+    "phone": { "eyebrow": "IDENTITY · PROPOSAL", "title": "Built on structure.", "swatches": [{ "name": "Mountain Meadow", "role": "primary", "token": "accent" }, { "name": "Dark Green", "role": "base", "token": "bg" }, { "name": "Anti-Flash White", "role": "text", "token": "text" }, { "name": "Bangladesh Green", "role": "secondary", "token": "accent-secondary" }], "type": "TYPE · FRAUNCES / GEIST" },
     "cta": { "label": "Start a project", "href": "#contact" }
   },
   "whyUs": {
@@ -119,17 +65,8 @@
     "title": "Everything connected, under one roof.",
     "subtitle": "One thoughtful partner to bring every part of your brand into focus.",
     "cards": [
-      {
-        "type": "disciplines",
-        "label": "ALL UNDER ONE ROOF",
-        "chips": ["Identity", "Web", "Strategy", "Print", "Digital"],
-        "description": "A joined-up approach across strategy, design, and digital—built to make your brand work as one."
-      },
-      {
-        "type": "clients",
-        "label": "TRUSTED BY",
-        "clients": ["Vista Bank", "Oscar Motors", "SpartanBet", "BBDA", "Mémorial Thomas Sankara", "SOPAMIB", "Gallery Zaaka"]
-      }
+      { "type": "disciplines", "label": "ALL UNDER ONE ROOF", "chips": ["Identity", "Web", "Strategy", "Print", "Digital"], "description": "A joined-up approach across strategy, design, and digital—built to make your brand work as one." },
+      { "type": "clients", "label": "TRUSTED BY", "clients": ["Vista Bank", "Oscar Motors", "SpartanBet", "BBDA", "Mémorial Thomas Sankara", "SOPAMIB", "Gallery Zaaka"] }
     ]
   },
   "howItWorks": {
@@ -137,24 +74,58 @@
     "title": "A clear process. A considered outcome.",
     "subtitle": "From the first conversation to a system ready for the real world.",
     "steps": [
-      {
-        "number": 1,
-        "title": "Discover",
-        "description": "We get to know your ambitions, audience, and the opportunity ahead.",
-        "image": ""
-      },
-      {
-        "number": 2,
-        "title": "Design",
-        "description": "We turn the strategy into a distinctive identity and connected design system.",
-        "image": ""
-      },
-      {
-        "number": 3,
-        "title": "Deliver",
-        "description": "You receive a practical set of assets and guidance to put your brand to work.",
-        "image": ""
-      }
+      { "number": 1, "title": "Discover", "description": "We get to know your ambitions, audience, and the opportunity ahead.", "image": "" },
+      { "number": 2, "title": "Design", "description": "We turn the strategy into a distinctive identity and connected design system.", "image": "" },
+      { "number": 3, "title": "Deliver", "description": "You receive a practical set of assets and guidance to put your brand to work.", "image": "" }
     ]
+  },
+  "sideBySide": {
+    "eyebrow": "SIDE BY SIDE",
+    "title": "What you get by choosing *Aureus*.",
+    "left": {
+      "title": "Aureus studio",
+      "items": ["Direct access to the designer", "Strategy and design in one practice", "A considered, tailored process", "Clear communication at every stage", "A practical system built to last"]
+    },
+    "right": {
+      "title": "Traditional agency",
+      "items": ["Several layers between you and the work", "Separate teams and handoffs", "A standardised process", "More stakeholders to coordinate", "A campaign-first approach"]
+    }
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Frequently asked *questions*.",
+    "subtitle": "Quick answers — about scope, timelines, and how we actually work.",
+    "items": [
+      { "question": "Who do you work with?", "answer": "I partner with structured SMEs and ambitious teams across West Africa who are ready to build a clearer, more consistent brand." },
+      { "question": "What does a project include?", "answer": "Every engagement is shaped around your goals. Depending on the scope, it can include strategy, visual identity, brand guidelines, and digital design." },
+      { "question": "How long does a project take?", "answer": "Timelines depend on the scope and the pace of feedback. We agree on a clear schedule together before the work begins." },
+      { "question": "How much do services cost?", "answer": "Pricing is based on the needs and scope of each project. Share a little about your goals and I will prepare a considered proposal." },
+      { "question": "How do we get started?", "answer": "Send a short note using the contact form. I will reply within 48 hours to learn more about your project and discuss next steps." }
+    ]
+  },
+  "contact": {
+    "eyebrow": "CONTACT",
+    "title": "Let's build something *lasting*.",
+    "fields": [
+      { "name": "firstName", "label": "First name", "type": "text" },
+      { "name": "lastName", "label": "Last name", "type": "text" },
+      { "name": "email", "label": "Email", "type": "email" },
+      { "name": "company", "label": "Company", "type": "text" },
+      { "name": "budget", "label": "Budget", "type": "select", "options": ["Under $5k", "$5k–$15k", "$15k–$30k", "Over $30k"] },
+      { "name": "message", "label": "Message", "type": "textarea" }
+    ],
+    "button": "Send message",
+    "note": "I reply within 48 hours."
+  },
+  "footer": {
+    "description": "Brand strategy, identity, and digital systems for structured SMEs across West Africa.",
+    "columns": [
+      { "title": "Work", "links": [{ "label": "Selected work", "href": "#work" }] },
+      { "title": "Services", "links": [{ "label": "Identity", "href": "#services" }, { "label": "Web", "href": "#services" }, { "label": "Strategy", "href": "#services" }] },
+      { "title": "Studio", "links": [{ "label": "Why us", "href": "#why-us" }, { "label": "How it works", "href": "#how-it-works" }] },
+      { "title": "Contact", "links": [{ "label": "Start a project", "href": "#contact" }] }
+    ],
+    "email": "bonjour@aurelesieg.com",
+    "socials": []
   }
 }

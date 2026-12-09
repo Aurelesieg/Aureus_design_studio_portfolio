@@ -6,12 +6,16 @@ import { WorkSection } from "@/components/site/work-section";
 import { ServicesSection } from "@/components/site/services-section";
 import { WhyUsSection } from "@/components/site/why-us-section";
 import { HowItWorksSection } from "@/components/site/how-it-works-section";
+import { SideBySideSection } from "@/components/site/side-by-side-section";
+import { FAQSection } from "@/components/site/faq-section";
+import { ContactSection } from "@/components/site/contact-section";
+import { Footer } from "@/components/site/footer";
 
 export default function Home() {
   const content = getContent();
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-bg text-text">
+    <main id="top" className="min-h-screen overflow-x-hidden bg-bg text-text">
       <Header settings={content.settings} nav={content.nav} />
       <Hero content={content.hero} />
       <StatsSection content={content.stats} />
@@ -19,7 +23,10 @@ export default function Home() {
       <ServicesSection content={content.services} />
       <WhyUsSection content={content.whyUs} />
       <HowItWorksSection content={content.howItWorks} />
-      <div id="contact" />
+      <SideBySideSection content={content.sideBySide} />
+      <FAQSection content={content.faq} />
+      <ContactSection content={content.contact} />
+      <Footer content={content.footer} settings={content.settings} />
     </main>
   );
 }

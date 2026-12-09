@@ -32,6 +32,12 @@
 - Ancres `#why-us` et `#contact` actives.
 - Reputation et Plans restent masqués : données manquantes.
 
+## Étape 3d — livrée
+
+- Sections « Side by side », FAQ accordéon, formulaire de contact UI (sans envoi) et footer ajoutés et alimentés par `content/starting.json`.
+- Reputation, Plans et Journal restent masqués : données manquantes.
+- Le formulaire de contact est visuel uniquement ; son backend est prévu à l’étape 11.
+
 ## Décisions
 
 - Stack : Next.js App Router, TypeScript, Tailwind CSS, avec Supabase prévu pour une étape ultérieure.
@@ -45,3 +51,4 @@
 - Type de prestation des trois projets vitrine.
 - Prix des services, si ces informations sont communiquées ultérieurement.
 - Numéro WhatsApp (toujours à fournir).
+- Liens sociaux à afficher dans le footer.
