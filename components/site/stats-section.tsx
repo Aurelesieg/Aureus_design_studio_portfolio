@@ -1,11 +1,10 @@
-import { getContent } from "@/lib/content";
 import { Card } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
 import { SegmentedBar } from "@/components/ui/segmented-bar";
-import type { StatsCard } from "@/lib/content";
+import type { StatsCard, StatsContent } from "@/lib/content";
 
 type StatsSectionProps = {
-  content?: ReturnType<typeof getContent>["stats"];
+  content: StatsContent;
 };
 
 function StatIcon({ index }: { index: number }) {
@@ -72,7 +71,7 @@ function StatsCardView({ card, index }: { card: StatsCard; index: number }) {
   );
 }
 
-export function StatsSection({ content = getContent().stats }: StatsSectionProps) {
+export function StatsSection({ content }: StatsSectionProps) {
   return (
     <Section id="at-a-glance" eyebrow={content.eyebrow} title={content.title} subtitle={content.subtitle}>
       <div className="grid gap-5 md:grid-cols-3">

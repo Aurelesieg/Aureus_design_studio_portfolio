@@ -1,10 +1,9 @@
 import { Card } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
-import { getContent } from "@/lib/content";
-import type { WhyUsCard as WhyUsCardData } from "@/lib/content";
+import type { WhyUsCard as WhyUsCardData, WhyUsContent } from "@/lib/content";
 
 type WhyUsSectionProps = {
-  content?: ReturnType<typeof getContent>["whyUs"];
+  content: WhyUsContent;
 };
 
 function WhyUsCard({ card }: { card: WhyUsCardData }) {
@@ -36,7 +35,7 @@ function WhyUsCard({ card }: { card: WhyUsCardData }) {
   );
 }
 
-export function WhyUsSection({ content = getContent().whyUs }: WhyUsSectionProps) {
+export function WhyUsSection({ content }: WhyUsSectionProps) {
   return (
     <Section id="why-us" eyebrow={content.eyebrow} title={content.title} subtitle={content.subtitle}>
       <div className="grid gap-5 md:grid-cols-2">

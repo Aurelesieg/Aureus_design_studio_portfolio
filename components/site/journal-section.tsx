@@ -1,12 +1,12 @@
-import { getContent } from "@/lib/content";
 import { MediaFrame } from "@/components/ui/media-frame";
 import { Section } from "@/components/ui/section";
+import type { JournalContent } from "@/lib/content";
 
 type JournalSectionProps = {
-  content?: ReturnType<typeof getContent>["journal"];
+  content: JournalContent;
 };
 
-export function JournalSection({ content = getContent().journal }: JournalSectionProps) {
+export function JournalSection({ content }: JournalSectionProps) {
   return (
     <Section eyebrow={content.eyebrow} title={content.title} subtitle={content.subtitle}>
       {content.posts.length === 0 ? (

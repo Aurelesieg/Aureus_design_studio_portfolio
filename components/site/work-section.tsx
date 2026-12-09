@@ -1,18 +1,17 @@
-import { getContent } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { MediaFrame } from "@/components/ui/media-frame";
 import { Section } from "@/components/ui/section";
-import type { WorkItem } from "@/lib/content";
+import type { WorkContent } from "@/lib/content";
 
 type WorkSectionProps = {
-  content?: ReturnType<typeof getContent>["work"];
+  content: WorkContent;
 };
 
-export function WorkSection({ content = getContent().work }: WorkSectionProps) {
+export function WorkSection({ content }: WorkSectionProps) {
   return (
     <Section id="work" eyebrow={content.eyebrow} title={content.title} subtitle={content.subtitle}>
       <div className="grid gap-5 md:grid-cols-3">
-        {content.items.map((item: WorkItem) => (
+        {content.items.map((item) => (
           <article key={item.slug} className="overflow-hidden rounded-3xl border border-border bg-bg-card p-0">
             <MediaFrame alt={item.client} ratio="4/5" />
             <p className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-text-muted">

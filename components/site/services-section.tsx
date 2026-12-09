@@ -1,16 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { getContent } from "@/lib/content";
+import type { ServicesContent, ServiceTab, Swatch, SwatchToken } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
 import { SegmentedBar } from "@/components/ui/segmented-bar";
-import type { ServiceTab, Swatch, SwatchToken } from "@/lib/content";
 
 type ServicesSectionProps = {
-  content?: ReturnType<typeof getContent>["services"];
+  content: ServicesContent;
 };
 
 const swatchClasses: Record<SwatchToken, string> = {
@@ -35,7 +34,7 @@ function ServiceTabs({ tabs, activeTab, onSelect }: {
             type="button"
             onClick={() => onSelect(tab.id)}
             aria-pressed={active}
-            className={`inline-flex min-h-10 items-center rounded-full border px-4 py-2 text-sm transition-colors ${active ? "border-transparent bg-text text-bg" : "border-border text-text-muted hover:bg-bg-card hover:text-text"}`}
+            className={`inline-flex min-h-10 items-center rounded-full border px-4 py-2 text-sm transition-colors ${active ? "border-transparent bg-text text-bg" : "border-border text-text-muted hover:text-text"}`}
           >
             {tab.label}
           </button>
@@ -45,7 +44,7 @@ function ServiceTabs({ tabs, activeTab, onSelect }: {
   );
 }
 
-function PhoneMockup({ phone }: { phone: ReturnType<typeof getContent>["services"]["phone"] }) {
+function PhoneMockup({ phone }: { phone: ServicesContent["phone"] }) {
   return (
     <div className="w-64 max-w-full rounded-[2.5rem] border-4 border-accent-text/20 bg-bg p-6">
       <p className="font-mono text-[10px] uppercase tracking-wider text-text-muted">{phone.eyebrow}</p>
@@ -67,7 +66,7 @@ function PhoneMockup({ phone }: { phone: ReturnType<typeof getContent>["services
   );
 }
 
-export function ServicesSection({ content = getContent().services }: ServicesSectionProps) {
+export function ServicesSection({ content }: ServicesSectionProps) {
   const [activeTab, setActiveTab] = useState(content.tabs[0]?.id ?? "");
   const selectedTab = content.tabs.find((tab) => tab.id === activeTab) ?? content.tabs[0];
 

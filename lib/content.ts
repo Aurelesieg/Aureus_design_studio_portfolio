@@ -101,38 +101,57 @@ export type StartingContent = {
   footer: FooterContent;
 };
 
+type SectionRow = { key: string; content: unknown };
+type SettingRow = { key: string; value: unknown };
+
 const startingContent = startingJson as unknown as StartingContent;
-const CONTENT_TAG = "site-content";
+const CONTENT_TAG = "content";
 
 async function readPublishedContent(): Promise<StartingContent> {
   const fallback = normalizeContent(startingContent);
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  // Local builds and preview environments without Supabase remain usable.
   if (!supabaseUrl || !supabaseAnonKey) return fallback;
 
   try {
-    const supabase = await createServerClient();
-    const [{ data: settingsRow, error: settingsError }, { data: sectionRows, error: sectionsError }] =
+    const supabase = createServerClient();
+    const [{ data: sectionData, error: sectionsError }, { data: settingsData, error: settingsError }] =
       await Promise.all([
-        supabase.from("site_settings").select("value").eq("key", "settings").maybeSingle(),
-        supabase.from("sections").select("section_key, content").eq("is_published", true),
+        supabase.from("sections").select("key, content").eq("visible", true).order("order_index"),
+        supabase.from("site_settings").select("key, value"),
       ]);
 
-    if (settingsError) throw settingsError;
     if (sectionsError) throw sectionsError;
-    if (!settingsRow && (!sectionRows || sectionRows.length === 0)) return fallback;
+    if (settingsError) throw settingsError;
 
-    const sections = Object.fromEntries(
-      (sectionRows ?? []).map(({ section_key, content }) => [section_key, content]),
-    ) as Partial<StartingContent>;
+    const sectionRows = sectionData as unknown as SectionRow[] | null;
+    const settingRows = settingsData as unknown as SettingRow[] | null;
+    if (!sectionRows?.length) return fallback;
 
-    return normalizeContent({
-      ...fallback,
-      ...sections,
-      settings: (settingsRow?.value as Settings | undefined) ?? fallback.settings,
-    });
+    const sectionContent: Partial<StartingContent> = {};
+    for (const row of sectionRows) {
+      if (row.key in fallback && row.key !== "settings" && row.key !== "nav") {
+        Object.assign(sectionContent, { [row.key]: row.content });
+      }
+    }
+
+    const settings: Settings = { ...fallback.settings };
+    for (const row of settingRows ?? []) {
+      if (typeof row.value !== "string") continue;
+      switch (row.key) {
+        case "name":
+        case "studio":
+        case "logoLetter":
+        case "email":
+        case "whatsapp":
+        case "location":
+          settings[row.key] = row.value;
+          break;
+      }
+    }
+
+    return normalizeContent({ ...fallback, ...sectionContent, settings });
   } catch (error) {
     console.error("Unable to load site content from Supabase; using starting.json.", error);
     return fallback;
@@ -140,13 +159,19 @@ async function readPublishedContent(): Promise<StartingContent> {
 }
 
 const getCachedContent = unstable_cache(readPublishedContent, ["site-content"], {
-  revalidate: 3600,
+  revalidate: 60,
   tags: [CONTENT_TAG],
 });
 
 /** Reads published CMS content and falls back to the bundled starting content. */
 export async function getContent(): Promise<StartingContent> {
   return getCachedContent();
+}
+
+/** Returns one section from the published content (or its starting.json fallback). */
+export async function getSection<Key extends keyof StartingContent>(key: Key): Promise<StartingContent[Key]> {
+  const content = await getContent();
+  return content[key];
 }
 
 /** Call from an authenticated Server Action/API route after a CMS content update. */

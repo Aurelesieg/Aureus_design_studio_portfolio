@@ -1,17 +1,17 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { getContent } from "@/lib/content";
+import type { ContactContent } from "@/lib/content";
 import { MediaFrame } from "@/components/ui/media-frame";
 import { Section } from "@/components/ui/section";
 
 type ContactSectionProps = {
-  content?: ReturnType<typeof getContent>["contact"];
+  content: ContactContent;
 };
 
 const fieldClassName = "mt-2 w-full min-w-0 rounded-xl border border-border bg-bg-card px-4 py-3 text-sm text-text outline-none transition-colors focus:border-accent";
 
-export function ContactSection({ content = getContent().contact }: ContactSectionProps) {
+export function ContactSection({ content }: ContactSectionProps) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
   }
@@ -40,7 +40,7 @@ export function ContactSection({ content = getContent().contact }: ContactSectio
                 </label>
               ))}
             </div>
-            <button type="submit" className="mt-6 inline-flex items-center gap-3 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-text transition-colors hover:bg-accent-secondary">{content.button}<span aria-hidden="true">↗</span></button>
+            <button type="submit" className="mt-6 inline-flex items-center gap-3 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-text transition-colors hover:bg-accent-secondary">{content.button}</button>
             <p className="mt-3 text-xs text-text-muted">{content.note}</p>
           </form>
         </div>

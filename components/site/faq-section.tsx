@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { getContent } from "@/lib/content";
+import type { FAQContent } from "@/lib/content";
 import { Card } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
 
 type FAQSectionProps = {
-  content?: ReturnType<typeof getContent>["faq"];
+  content: FAQContent;
 };
 
-export function FAQSection({ content = getContent().faq }: FAQSectionProps) {
+export function FAQSection({ content }: FAQSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (

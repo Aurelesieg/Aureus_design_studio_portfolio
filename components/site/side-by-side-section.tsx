@@ -1,13 +1,13 @@
-import { getContent } from "@/lib/content";
 import { CheckIcon } from "@/components/ui/check-icon";
 import { Card } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
+import type { SideBySide } from "@/lib/content";
 
- type SideBySideSectionProps = {
-  content?: ReturnType<typeof getContent>["sideBySide"];
+type SideBySideSectionProps = {
+  content: SideBySide;
 };
 
-export function SideBySideSection({ content = getContent().sideBySide }: SideBySideSectionProps) {
+export function SideBySideSection({ content }: SideBySideSectionProps) {
   return (
     <Section eyebrow={content.eyebrow} title={content.title}>
       <div className="grid gap-5 md:grid-cols-2">

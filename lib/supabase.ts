@@ -1,6 +1,5 @@
-import { createBrowserClient } from "@supabase/ssr";
-import { createServerClient as createSsrServerClient } from "@supabase/ssr";
-import { cookies } from "next/headers";
+import { createBrowserClient as createSsrBrowserClient, createServerClient as createSsrServerClient } from "@supabase/ssr";
+import type { NextRequest } from "next/server";
 
 function getSupabaseEnv() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -13,30 +12,25 @@ function getSupabaseEnv() {
   return { url, anonKey };
 }
 
-/** Creates the browser client using only the publishable anon key. */
-export function createClient() {
+/** Creates the browser client using only the public publishable/anon key. */
+export function createBrowserClient() {
   const { url, anonKey } = getSupabaseEnv();
-  return createBrowserClient(url, anonKey);
+  return createSsrBrowserClient(url, anonKey);
 }
 
-/** Creates a request-scoped server client and persists refreshed auth cookies. */
-export async function createServerClient() {
+/** Creates a server client with request cookies when a NextRequest is available. */
+export function createServerClient(request?: NextRequest) {
   const { url, anonKey } = getSupabaseEnv();
-  const cookieStore = await cookies();
 
   return createSsrServerClient(url, anonKey, {
     cookies: {
       getAll() {
-        return cookieStore.getAll();
+        return request?.cookies.getAll() ?? [];
       },
       setAll(cookiesToSet) {
-        try {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            cookieStore.set(name, value, options);
-          });
-        } catch {
-          // Server Components cannot write cookies; middleware or a Server Action can.
-        }
+        cookiesToSet.forEach(({ name, value }) => {
+          request?.cookies.set(name, value);
+        });
       },
     },
   });

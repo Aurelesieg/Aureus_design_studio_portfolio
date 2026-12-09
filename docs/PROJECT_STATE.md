@@ -44,9 +44,13 @@
 - Migration initiale Supabase créée avec les 11 tables, RLS sur chaque table, politiques de lecture publique pour le contenu publié et gestion des lignes par leur propriétaire.
 - Bucket Storage `media` public créé avec lecture publique des fichiers et opérations réservées au propriétaire authentifié.
 - Contenu de départ (settings, navigation, hero, stats, work, services, whyUs, howItWorks, sideBySide, FAQ, contact, footer) inséré dans la migration ; le journal est initialisé sans articles.
-- Clients Supabase navigateur/serveur ajoutés avec la clé anon uniquement ; aucun secret `service_role` n’est utilisé.
-- Lecture CMS mise en cache avec revalidation par tag et repli sur `content/starting.json` lorsque Supabase est indisponible ou vide.
-- Variables d’environnement Vercel ajoutées et migration SQL exécutée (à confirmer par déploiement/contrôle de l’environnement cible).
+
+## Étape 5 — livrée
+
+- Clients Supabase navigateur/serveur créés avec la clé publique anon/publishable uniquement ; aucun secret `service_role` n’est exposé.
+- Lecture CMS des sections visibles et des paramètres du site, avec cache de 60 secondes et repli sur `content/starting.json` en cas d’erreur ou d’absence de contenu.
+- Les composants de page reçoivent maintenant leur contenu en props.
+- Variables d’environnement Vercel ajoutées et migration SQL exécutée ; déploiement à vérifier dans Vercel.
 
 ## Décisions
 
