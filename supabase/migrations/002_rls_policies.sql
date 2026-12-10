@@ -11,6 +11,27 @@ ALTER TABLE media ENABLE ROW LEVEL SECURITY;
 ALTER TABLE leads ENABLE ROW LEVEL SECURITY;
 ALTER TABLE subscribers ENABLE ROW LEVEL SECURITY;
 
+-- Drop existing policies (idempotent)
+DO $$
+DECLARE
+  tbl text;
+BEGIN
+  FOREACH tbl IN ARRAY ARRAY['site_settings','sections','projects','services','faqs','testimonials','plans','posts','media','leads','subscribers']
+  LOOP
+    EXECUTE format('DROP POLICY IF EXISTS "Public read %I" ON %I', tbl, tbl);
+    EXECUTE format('DROP POLICY IF EXISTS "Admin write %I" ON %I', tbl, tbl);
+  END LOOP;
+  -- Specific policies
+  EXECUTE 'DROP POLICY IF EXISTS "Public read published projects" ON projects';
+  EXECUTE 'DROP POLICY IF EXISTS "Public read published testimonials" ON testimonials';
+  EXECUTE 'DROP POLICY IF EXISTS "Public read published plans" ON plans';
+  EXECUTE 'DROP POLICY IF EXISTS "Public read published posts" ON posts';
+  EXECUTE 'DROP POLICY IF EXISTS "Admin read leads" ON leads';
+  EXECUTE 'DROP POLICY IF EXISTS "Public insert leads" ON leads';
+  EXECUTE 'DROP POLICY IF EXISTS "Admin read subscribers" ON subscribers';
+  EXECUTE 'DROP POLICY IF EXISTS "Public insert subscribers" ON subscribers';
+END $$;
+
 -- Public read policies
 CREATE POLICY "Public read site_settings" ON site_settings FOR SELECT USING (true);
 CREATE POLICY "Public read sections" ON sections FOR SELECT USING (visible = true);
