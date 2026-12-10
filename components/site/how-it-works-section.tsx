@@ -9,7 +9,7 @@ type HowItWorksSectionProps = {
 
 export function HowItWorksSection({ content }: HowItWorksSectionProps) {
   return (
-    <Section eyebrow={content.eyebrow} title={content.title} subtitle={content.subtitle}>
+    <Section id="how-it-works" eyebrow={content.eyebrow} title={content.title} subtitle={content.subtitle}>
       <div className="grid gap-5 md:grid-cols-3">
         {content.steps.map((step) => (
           <Card key={step.number} className="overflow-hidden p-0">

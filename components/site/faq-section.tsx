@@ -13,7 +13,7 @@ export function FAQSection({ content }: FAQSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <Section eyebrow={content.eyebrow} title={content.title} subtitle={content.subtitle}>
+    <Section id="faq" eyebrow={content.eyebrow} title={content.title} subtitle={content.subtitle}>
       <div className="mx-auto grid max-w-3xl gap-3">
         {content.items.map((item, index) => {
           const isOpen = openIndex === index;

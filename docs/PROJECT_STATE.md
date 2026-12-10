@@ -35,7 +35,7 @@
 ## Étape 3d — correctif livré
 
 - Sections « Side by side », FAQ accordéon et footer disponibles.
-- Section Journal visible avec un état vide élégant ; elle sera alimentée à l’étape 10.
+- Journal masqué lorsque sa liste d’articles est vide ; il sera alimenté à l’étape 10.
 - Section Contact mise à jour avec une photo à gauche et le formulaire à droite (formulaire sans envoi).
 - Le backend du formulaire de contact est prévu à l’étape 11.
 
@@ -65,6 +65,13 @@
 - Déconnexion réelle ajoutée via une route serveur `/api/auth/logout` et un bouton côté client.
 - Instructions durables pour Copilot ajoutées dans `.github/copilot-instructions.md`.
 - La page de réinitialisation et le SMTP Supabase restent à configurer.
+
+## Correctif — RLS et ancres
+
+- Politiques RLS versionnées dans `supabase/migrations/002_rls_policies.sql`.
+- Section Journal masquée si aucun article n’est publié.
+- Ancres vérifiées : `#top`, `#work`, `#services`, `#why-us`, `#how-it-works`, `#faq`, `#journal` (si affiché) et `#contact` correspondent à leurs éléments.
+- Lien « Studio » du hero relié à `#top` au lieu d’un `href="#"` sans cible explicite.
 
 ## Décisions
 

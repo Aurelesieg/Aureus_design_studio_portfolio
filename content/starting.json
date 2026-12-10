@@ -20,7 +20,7 @@
     "primary": { "label": "Start a project", "href": "#contact" },
     "secondary": { "label": "View work", "href": "#work" },
     "chips": [
-      { "icon": "dot", "label": "Studio", "href": "#" },
+      { "icon": "dot", "label": "Studio", "href": "#top" },
       { "icon": "grid", "label": "Work", "href": "#work" },
       { "icon": "sparkle", "label": "Services", "href": "#services" },
       { "icon": "diamond", "label": "Why us", "href": "#why-us" },
@@ -42,9 +42,9 @@
     "title": "Built with intention.",
     "subtitle": "A selection of identity and digital projects. More case studies are on the way.",
     "items": [
-      { "client": "Selected project 01", "type": "", "slug": "selected-project-01" },
-      { "client": "Selected project 02", "type": "", "slug": "selected-project-02" },
-      { "client": "Selected project 03", "type": "", "slug": "selected-project-03" }
+      { "client": "Vista Bank", "type": "", "slug": "vista-bank" },
+      { "client": "Oscar Motors", "type": "", "slug": "oscar-motors" },
+      { "client": "Mémorial Thomas Sankara", "type": "", "slug": "memorial-thomas-sankara" }
     ],
     "allButton": { "label": "All case studies", "href": "#work" }
   },
@@ -54,8 +54,8 @@
     "subtitle": "Thoughtful services for brands ready to move forward.",
     "tabs": [
       { "id": "identity", "label": "Identity", "lines": [{ "name": "Brand identity", "price": "On request" }, { "name": "Visual direction", "price": "On request" }, { "name": "Brand guidelines", "price": "On request" }] },
-      { "id": "strategy", "label": "Strategy", "lines": [{ "name": "Brand strategy", "price": "On request" }, { "name": "Positioning", "price": "On request" }, { "name": "Naming", "price": "On request" }] },
-      { "id": "digital", "label": "Digital", "lines": [{ "name": "Website design", "price": "On request" }, { "name": "Digital systems", "price": "On request" }, { "name": "Art direction", "price": "On request" }] }
+      { "id": "strategy", "label": "Strategy", "lines": [{ "name": "Brand strategy", "price": "On request" }, { "name": "Positioning", "price": "On request" }] },
+      { "id": "digital", "label": "Digital", "lines": [{ "name": "Website design", "price": "On request" }, { "name": "Digital systems", "price": "On request" }] }
     ],
     "phone": { "eyebrow": "IDENTITY · PROPOSAL", "title": "Built on structure.", "swatches": [{ "name": "Mountain Meadow", "role": "primary", "token": "accent" }, { "name": "Dark Green", "role": "base", "token": "bg" }, { "name": "Anti-Flash White", "role": "text", "token": "text" }, { "name": "Bangladesh Green", "role": "secondary", "token": "accent-secondary" }], "type": "TYPE · FRAUNCES / GEIST" },
     "cta": { "label": "Start a project", "href": "#contact" }
@@ -65,7 +65,7 @@
     "title": "Everything connected, under one roof.",
     "subtitle": "One thoughtful partner to bring every part of your brand into focus.",
     "cards": [
-      { "type": "disciplines", "label": "ALL UNDER ONE ROOF", "chips": ["Identity", "Web", "Strategy", "Print", "Digital"], "description": "A joined-up approach across strategy, design, and digital—built to make your brand work as one." },
+      { "type": "disciplines", "label": "ALL UNDER ONE ROOF", "chips": ["Identity", "Web", "Strategy", "Print", "Digital"], "description": "Strategy, identity, and digital design working together as one system." },
       { "type": "clients", "label": "TRUSTED BY", "clients": ["Vista Bank", "Oscar Motors", "SpartanBet", "BBDA", "Mémorial Thomas Sankara", "SOPAMIB", "Gallery Zaaka"] }
     ]
   },
@@ -84,11 +84,11 @@
     "title": "What you get by choosing *Aureus*.",
     "left": {
       "title": "Aureus studio",
-      "items": ["Direct access to the designer", "Strategy and design in one practice", "A considered, tailored process", "Clear communication at every stage", "A practical system built to last"]
+      "items": ["One senior designer holding the whole picture", "Strategy, identity, and digital systems in one engagement", "Direct collaboration from first call to launch", "Fixed scope, clear timelines, no annual lock-in", "Work shaped for West African markets and global standards"]
     },
     "right": {
       "title": "Traditional agency",
-      "items": ["Several layers between you and the work", "Separate teams and handoffs", "A standardised process", "More stakeholders to coordinate", "A campaign-first approach"]
+      "items": ["Layers of account managers between you and the work", "Three vendors stitched together with weekly status decks", "Mood-boards before metrics; outcomes assumed, not tracked", "Annual contracts, change-order fees, slow turnarounds", "Hand-off and goodbye on launch day"]
     }
   },
   "faq": {
@@ -96,16 +96,23 @@
     "title": "Frequently asked *questions*.",
     "subtitle": "Quick answers — about scope, timelines, and how we actually work.",
     "items": [
-      { "question": "Who do you work with?", "answer": "I partner with structured SMEs and ambitious teams across West Africa who are ready to build a clearer, more consistent brand." },
-      { "question": "What does a project include?", "answer": "Every engagement is shaped around your goals. Depending on the scope, it can include strategy, visual identity, brand guidelines, and digital design." },
-      { "question": "How long does a project take?", "answer": "Timelines depend on the scope and the pace of feedback. We agree on a clear schedule together before the work begins." },
-      { "question": "How much do services cost?", "answer": "Pricing is based on the needs and scope of each project. Share a little about your goals and I will prepare a considered proposal." },
-      { "question": "How do we get started?", "answer": "Send a short note using the contact form. I will reply within 48 hours to learn more about your project and discuss next steps." }
+      { "question": "How fast can we start?", "answer": "Most projects begin within 2–3 weeks of the first call. We agree on scope, timeline, and deliverables before any design." },
+      { "question": "Do you work with non-tech brands?", "answer": "Yes. Identity, print, and positioning for SMEs across retail, finance, culture, and public institutions." },
+      { "question": "What's included in a brand identity project?", "answer": "Strategy, logo, visual system, guidelines, and the digital touchpoints you need — site, social, or print." },
+      { "question": "Can we pause or cancel a project?", "answer": "Projects are fixed-scope. If priorities shift, we renegotiate deliverables before continuing." },
+      { "question": "Do you work in French?", "answer": "Yes. I work in English and French. The site is in English; French content can be added later." }
     ]
+  },
+  "journal": {
+    "eyebrow": "JOURNAL",
+    "title": "Notes on *design* and *strategy*.",
+    "subtitle": "Field notes from inside the studio — no listicles, no SEO bait.",
+    "posts": []
   },
   "contact": {
     "eyebrow": "CONTACT",
     "title": "Let's build something *lasting*.",
+    "image": "",
     "fields": [
       { "name": "firstName", "label": "First name", "type": "text" },
       { "name": "lastName", "label": "Last name", "type": "text" },
